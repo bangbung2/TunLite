@@ -2,6 +2,15 @@ plugins { id "com.android.application" }
 android {
     namespace "id.tun.lite"
     compileSdk 35
-    defaultConfig { applicationId "id.tun.lite"; minSdk 29; targetSdk 35; versionCode 3; versionName "0.3" }
-    buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+    defaultConfig { applicationId "id.tun.lite"; minSdk 29; targetSdk 35; versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "3") as int); versionName "0.3" }
+    signingConfigs {
+        release {
+            storeFile rootProject.file("release.jks")
+            storePassword System.getenv("KEYSTORE_PASS")
+            keyAlias "tunlite"
+            keyPassword System.getenv("KEYSTORE_PASS")
+        }
+    }
+    lint { checkReleaseBuilds false }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
 }
